@@ -1,7 +1,7 @@
-# 🚗 CyberEnte Cars
+# 🦆 CyberEnte Bedrock-Add-on
 
-[![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-cars?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-cars/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-cars/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-cars/actions/workflows/ci.yaml)
+[![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions/workflows/ci.yaml)
 
 > Sechs fahrbare Autos als Add-on für die **Minecraft Bedrock Edition** (Handy, Konsole, Windows). Läuft ohne Server,
 > ohne Plugin und ohne Experimente.
@@ -20,7 +20,7 @@
 
 Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 
-1. Lade [CyberEnteCars.mcaddon](https://github.com/keksgauner/minecraft-cyberente-cars/releases/latest/download/CyberEnteCars.mcaddon)
+1. Lade [CyberEnteCars.mcaddon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest/download/CyberEnteCars.mcaddon)
    herunter und öffne die Datei mit Minecraft.
 2. Aktiviere in den Welteinstellungen das Verhaltenspaket und das Ressourcenpaket „CyberEnte Autos“.
 3. Such im Kreativinventar nach „Sportwagen“ und tippe damit auf den Boden.
@@ -63,8 +63,8 @@ An der Werkbank, die Zutat **X** bestimmt das Auto:
 Voraussetzungen: Python ab 3.11 und Node.js ab 24.
 
 ```bash
-git clone https://github.com/keksgauner/minecraft-cyberente-cars.git
-cd minecraft-cyberente-cars
+git clone https://github.com/keksgauner/minecraft-cyberente-bedrock-addon.git
+cd minecraft-cyberente-bedrock-addon
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 npm ci

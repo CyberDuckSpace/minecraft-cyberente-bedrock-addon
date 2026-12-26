@@ -1,4 +1,4 @@
-# CyberEnte Cars – Hinweise für KI-Agenten
+# CyberEnte Bedrock-Add-on – Hinweise für KI-Agenten
 
 Es gelten die Regeln von [minecraft-cyberente](https://github.com/keksgauner/minecraft-cyberente):
 [rules.md](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/rules.md) und
