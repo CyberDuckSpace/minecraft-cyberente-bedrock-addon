@@ -5,19 +5,30 @@ import { test } from "node:test";
 
 // Runs the built script with a small fake of the Minecraft API.
 const listeners = {};
-const signals = new Proxy({}, { get: (_, name) => ({ subscribe: (callback) => (listeners[name] = callback) }) });
+const intervals = [];
+let players = [];
+// An event can have several listeners, like the horn and the ram.
+function subscribe(name, callback) {
+    const earlier = listeners[name];
+    listeners[name] = (event) => {
+        earlier?.(event);
+        callback(event);
+    };
+}
+const signals = new Proxy({}, { get: (_, name) => ({ subscribe: (callback) => subscribe(name, callback) }) });
 globalThis.fakeMinecraft = {
+    EntityDamageCause: { entityAttack: "entityAttack" },
     EntitySwingSource: { Attack: "Attack", Mine: "Mine", None: "None", Build: "Build", DropItem: "DropItem" },
     ItemStack: class {
         constructor(typeId) {
             this.typeId = typeId;
         }
     },
-    system: { currentTick: 0, beforeEvents: signals, runInterval() {}, run: (callback) => callback() },
-    world: { beforeEvents: signals, afterEvents: signals, getAllPlayers: () => [] },
+    system: { currentTick: 0, beforeEvents: signals, runInterval: (callback, ticks) => intervals.push({ callback, ticks }), run: (callback) => callback() },
+    world: { beforeEvents: signals, afterEvents: signals, getAllPlayers: () => players },
 };
 const FAKES = {
-    "@minecraft/server": "export const { EntitySwingSource, ItemStack, system, world } = globalThis.fakeMinecraft;",
+    "@minecraft/server": "export const { EntityDamageCause, EntitySwingSource, ItemStack, system, world } = globalThis.fakeMinecraft;",
     "@minecraft/server-ui": `export class ActionFormData {
         title() { return this; }
         button() { return this; }
@@ -66,6 +77,85 @@ test("passengers cannot honk", () => {
     const { player, sounds } = sitInCar(1);
     listeners.playerSwingStart({ player, swingSource: "Attack" });
     assert.deepEqual(sounds, []);
+});
+
+function battleCar(mobs = []) {
+    const { player } = sitInCar();
+    const car = player.getComponent().entityRidingOn;
+    const queries = [];
+    const animations = [];
+    Object.assign(car, {
+        typeId: "cyberente_cars:battle",
+        getRotation: () => ({ y: 0 }),
+        playAnimation: (name) => animations.push(name),
+    });
+    car.dimension.getEntities = (query) => (queries.push(query), mobs);
+    player.onScreenDisplay = { setActionBar() {} };
+    const drive = (blocks) => {
+        players = [player];
+        for (const { callback, ticks } of intervals) if (!ticks) callback();
+        car.location = { ...car.location, z: car.location.z + blocks };
+        for (const { callback, ticks } of intervals) if (!ticks) callback();
+        players = [];
+    };
+    const strike = () => listeners.playerSwingStart({ player, swingSource: "Attack" });
+    return { player, car, queries, animations, drive, strike };
+}
+
+function mob({ tamed = false } = {}) {
+    const hits = [];
+    const pushes = [];
+    return {
+        hits,
+        pushes,
+        isValid: true,
+        getComponent: (id) => (id === "minecraft:is_tamed" && tamed ? {} : undefined),
+        applyDamage: (damage, { damagingEntity }) => (hits.push([damage, damagingEntity.id]), true),
+        applyKnockback: (direction) => pushes.push(direction),
+    };
+}
+
+test("the ram hurts mobs in front of the car and needs time to reload", () => {
+    const zombie = mob();
+    const { strike, queries, animations } = battleCar([zombie]);
+    strike();
+    strike();
+    assert.deepEqual(zombie.hits, [[10, "driver"]]);
+    assert.ok(zombie.pushes[0].z > 0, "pushed forward");
+    assert.equal(queries[0].location.z, 2.5);
+    assert.deepEqual(animations, ["animation.cyberente_cars.strike"]);
+    globalThis.fakeMinecraft.system.currentTick = 20;
+    strike();
+    globalThis.fakeMinecraft.system.currentTick = 0;
+    assert.equal(zombie.hits.length, 2);
+});
+
+test("driving fast into mobs hurts them, driving slowly or backwards does not", () => {
+    const zombie = mob();
+    for (const blocks of [0.1, -0.5]) battleCar([zombie]).drive(blocks);
+    assert.deepEqual(zombie.hits, []);
+    battleCar([zombie]).drive(0.75);
+    battleCar([zombie]).drive(3);
+    assert.deepEqual(zombie.hits, [[24, "driver"], [24, "driver"]]);
+});
+
+test("pets, villagers and players are safe", () => {
+    const wolf = mob({ tamed: true });
+    const { strike, drive, queries } = battleCar([wolf]);
+    strike();
+    drive(0.75);
+    assert.deepEqual(wolf.hits, []);
+    assert.equal(queries.length, 2);
+    for (const { excludeFamilies } of queries) for (const family of ["player", "villager"]) assert.ok(excludeFamilies.includes(family));
+});
+
+test("other cars have no ram", () => {
+    const zombie = mob();
+    const { car, strike, drive } = battleCar([zombie]);
+    car.typeId = "cyberente_cars:sports";
+    strike();
+    drive(0.75);
+    assert.deepEqual(zombie.hits, []);
 });
 
 test("the jump button is not used, it makes the player leave the car", () => {

@@ -4,7 +4,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions/workflows/ci.yaml)
 
 > Das Add-on von CyberEnte für die **Minecraft Bedrock Edition** (Handy, Konsole, Windows). Läuft ohne Server, ohne
-> Plugin und ohne Experimente. Den Anfang machen sechs fahrbare Autos, weitere Inhalte können folgen.
+> Plugin und ohne Experimente. Den Anfang machen sieben fahrbare Autos, weitere Inhalte können folgen.
 
 **Stand:** frühe Version. Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 
@@ -19,9 +19,9 @@ Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 
 ## 🚗 Autos
 
-![Die sechs Autos](images/preview.png)
+![Die sieben Autos](images/preview.png)
 
-Sechs Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen und Tacho.
+Sieben Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen und Tacho.
 
 ### 🎮 Steuerung
 
@@ -29,8 +29,19 @@ Sechs Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen u
 |---|---|
 | Fahren | einsteigen und normal laufen, das Auto lenkt in Blickrichtung |
 | Hupen | als Fahrer angreifen/schlagen (am PC Linksklick) |
+| Ramme (nur Kampfauto) | wie Hupen: angreifen/schlagen |
 | Aussteigen | schleichen oder springen |
 | Menü | neben dem Auto schleichen und es antippen: Farbe, Hupe, Einpacken |
+
+### ⚔️ Kampfauto
+
+- **Rammen:** Ab 14 km/h verletzt es Mobs, die im Weg stehen. Bei Vollgas (54 km/h) reicht es für einen Zombie.
+- **Ramme:** Beim Angreifen schießt sie nach vorne und macht 5 Herzen Schaden, höchstens einmal pro Sekunde. Dabei hupt das
+  Auto.
+- **Sicher sind** gezähmte Tiere, Dorfbewohner und andere Spieler.
+
+Für die Java Edition gibt es das Kampfauto im
+[Java-Add-on](https://github.com/keksgauner/minecraft-cyberente-java-addon-fabric).
 
 ### 🔨 Rezepte
 
@@ -50,6 +61,7 @@ An der Werkbank, die Zutat **X** bestimmt das Auto:
 | Kleinwagen | Quarz | 36 km/h |
 | Bus | Truhe | 32 km/h |
 | Raumauto | Diamant | 43 km/h |
+| Kampfauto | Eisenschwert | 54 km/h |
 
 ### ⚠️ Bekannte Grenzen
 

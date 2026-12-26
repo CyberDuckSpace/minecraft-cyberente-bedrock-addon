@@ -1,4 +1,4 @@
-"""Feature "cars": six cars that can be crafted, driven and painted."""
+"""Feature "cars": seven cars that can be crafted, driven and painted."""
 
 import json
 import math
@@ -27,6 +27,7 @@ ITEM_ICON_SIZE = 32
 def add_cars(addon: Addon):
     _add_horns(addon)
     _add_colors(addon)
+    _add_ram_animation(addon)
     _add_script_data(addon)
     for name, car in CARS.items():
         _add_entity(addon, name, car)
@@ -38,10 +39,10 @@ def picture(name: str, size: int) -> Image.Image:
 
 
 def preview() -> Image.Image:
-    """All cars on one sheet, three in a row."""
-    sheet = Image.new("RGBA", (1200, 760), (238, 241, 245, 255))
+    """All cars on one sheet, four in a row."""
+    sheet = Image.new("RGBA", (1595, 760), (238, 241, 245, 255))
     for index, name in enumerate(CARS):
-        row, column = divmod(index, 3)
+        row, column = divmod(index, 4)
         sheet.alpha_composite(picture(name, 370), (15 + column * 395, 5 + row * 375))
     return sheet.convert("RGB")
 
@@ -82,14 +83,30 @@ def _add_colors(addon: Addon):
     )
 
 
+def _add_ram_animation(addon: Addon):
+    """The script plays it when the ram strikes. -Z is the front of the models."""
+    positions = {"0.0": [0, 0, 0], "0.1": [0, 0, -10], "0.4": [0, 0, 0]}
+    addon.write(
+        addon.resources / f"animations/{NS}.animation.json",
+        {
+            "format_version": "1.8.0",
+            "animations": {
+                f"animation.{NS}.strike": {"animation_length": 0.4, "bones": {"car_ram": {"position": positions}}}
+            },
+        },
+    )
+
+
 def _add_script_data(addon: Addon):
     """Gives the script the same lists. A horn is blocked for as long as its sound takes."""
+    rams = [f"{NS}:{name}" for name, car in CARS.items() if car.get("ram")]
     horns = [
         {"id": horn, "ticks": math.ceil(_seconds(ASSETS / f"sounds/{horn}.ogg") * TICKS_PER_SECOND)} for horn in HORNS
     ]
     addon.write(
         addon.behavior / "scripts/cars/generated.js",
-        f"export const COLORS = {json.dumps(COLORS)};\nexport const HORNS = {json.dumps(horns)};\n",
+        f"export const COLORS = {json.dumps(COLORS)};\nexport const HORNS = {json.dumps(horns)};\n"
+        f"export const RAM_CARS = {json.dumps(rams)};\n",
     )
 
 
