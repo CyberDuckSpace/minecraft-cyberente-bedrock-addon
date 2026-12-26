@@ -60,5 +60,15 @@
             [0.32, 0.0],
             [-0.32, 0.0]
         ]
+    },
+    "battle": {
+        "speed_kmh": 54.0,
+        "ingredient": "iron_sword",
+        "icon_color": "orange",
+        "ram": true,
+        "seats": [
+            [0.31, -0.25],
+            [-0.31, -0.25]
+        ]
     }
 }
