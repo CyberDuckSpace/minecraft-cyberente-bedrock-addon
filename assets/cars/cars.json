@@ -1,0 +1,64 @@
+{
+    "classic": {
+        "speed_kmh": 43.2,
+        "ingredient": "iron_ingot",
+        "icon_color": "red",
+        "seats": [
+            [0.35, 0.05],
+            [-0.35, 0.05],
+            [0.35, -0.6],
+            [-0.35, -0.6]
+        ]
+    },
+    "sports": {
+        "speed_kmh": 72.0,
+        "ingredient": "gold_ingot",
+        "icon_color": "yellow",
+        "seats": [
+            [0.35, -0.1],
+            [-0.35, -0.1]
+        ]
+    },
+    "sedan": {
+        "speed_kmh": 54.0,
+        "ingredient": "copper_ingot",
+        "icon_color": "blue",
+        "seats": [
+            [0.37, 0.1],
+            [-0.37, 0.1],
+            [0.37, -0.6],
+            [-0.37, -0.6]
+        ]
+    },
+    "compact": {
+        "speed_kmh": 36.0,
+        "ingredient": "quartz",
+        "icon_color": "cyan",
+        "seats": [
+            [0.33, -0.2],
+            [-0.33, -0.2]
+        ]
+    },
+    "van": {
+        "speed_kmh": 32.4,
+        "ingredient": "chest",
+        "icon_color": "orange",
+        "seats": [
+            [0.4, 0.6],
+            [-0.4, 0.6],
+            [0.4, -0.15],
+            [-0.4, -0.15],
+            [0.4, -0.9],
+            [-0.4, -0.9]
+        ]
+    },
+    "rover": {
+        "speed_kmh": 43.2,
+        "ingredient": "diamond",
+        "icon_color": "white",
+        "seats": [
+            [0.32, 0.0],
+            [-0.32, 0.0]
+        ]
+    }
+}

@@ -3,16 +3,8 @@
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions/workflows/ci.yaml)
 
-> Sechs fahrbare Autos als Add-on für die **Minecraft Bedrock Edition** (Handy, Konsole, Windows). Läuft ohne Server,
-> ohne Plugin und ohne Experimente.
-
-![Die sechs Autos](images/preview.png)
-
-- 🚙 Sechs Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen
-- 🎨 12 Farben
-- 📢 Sechs Hupen
-- ⏱️ Tacho beim Fahren
-- 🌍 Deutsch und Englisch
+> Das Add-on von CyberEnte für die **Minecraft Bedrock Edition** (Handy, Konsole, Windows). Läuft ohne Server, ohne
+> Plugin und ohne Experimente. Den Anfang machen sechs fahrbare Autos, weitere Inhalte können folgen.
 
 **Stand:** frühe Version. Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 
@@ -20,12 +12,18 @@
 
 Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 
-1. Lade [CyberEnteCars.mcaddon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest/download/CyberEnteCars.mcaddon)
+1. Lade [CyberEnte.mcaddon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest/download/CyberEnte.mcaddon)
    herunter und öffne die Datei mit Minecraft.
-2. Aktiviere in den Welteinstellungen das Verhaltenspaket und das Ressourcenpaket „CyberEnte Autos“.
+2. Aktiviere in den Welteinstellungen das Verhaltenspaket und das Ressourcenpaket „CyberEnte“.
 3. Such im Kreativinventar nach „Sportwagen“ und tippe damit auf den Boden.
 
-## 🎮 Steuerung
+## 🚗 Autos
+
+![Die sechs Autos](images/preview.png)
+
+Sechs Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen und Tacho.
+
+### 🎮 Steuerung
 
 | Aktion | So geht es |
 |---|---|
@@ -34,7 +32,7 @@ Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 | Aussteigen | schleichen oder springen |
 | Menü | neben dem Auto schleichen und es antippen: Farbe, Hupe, Einpacken |
 
-## 🔨 Rezepte
+### 🔨 Rezepte
 
 An der Werkbank, die Zutat **X** bestimmt das Auto:
 
@@ -53,7 +51,7 @@ An der Werkbank, die Zutat **X** bestimmt das Auto:
 | Bus | Truhe | 32 km/h |
 | Raumauto | Diamant | 43 km/h |
 
-## ⚠️ Bekannte Grenzen
+### ⚠️ Bekannte Grenzen
 
 - Die Autos sind nicht für Wasser gemacht.
 - Jeder Mitspieler kann jedes leere Auto einpacken.
@@ -68,15 +66,22 @@ cd minecraft-cyberente-bedrock-addon
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 npm ci
-npm run build      # build/CyberEnteCars.mcaddon
+npm run build      # build/CyberEnte.mcaddon
 npm test           # Spiellogik in einer Simulation
 npm run validate   # Mojangs Add-on-Prüfung
 ```
 
-- `src/main.js`: Spiellogik (Script API)
-- `scripts/build.py`: erzeugt daraus und aus `assets/` die beiden Pakete, Rezepte, Texte und Bilder
-- `assets/`: Modelle, Texturen, Sounds und Sitzplätze aus dem
-  [CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack)
+| Ordner | Inhalt |
+|---|---|
+| `src/<feature>/` | Spiellogik (Script API), `src/main.js` meldet die Features an |
+| `scripts/` | `build.py` baut alles, `addon.py` ist der gemeinsame Teil, dazu eine Datei je Feature (`cars.py`) |
+| `assets/<feature>/` | Werte, Modelle, Texturen, Sounds und Texte (`texts/*.lang`) |
+
+Neues Feature: je einen Ordner in `src/` und `assets/` und eine Datei in `scripts/` anlegen, dann in `src/main.js` und
+`scripts/build.py` eintragen. Texte sammelt der Build selbst ein.
+
+Modelle, Texturen und Sounds der Autos stammen aus dem
+[CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack).
 
 ## 🚀 Neue Version veröffentlichen
 
@@ -86,7 +91,7 @@ Minecraft nimmt ein Update nur mit höherer Version an.
 
 ## 📄 Lizenz
 
-Die Dateien in `assets/` stehen unter der [MIT-Lizenz](assets/LICENSE). Für den restlichen Code ist noch keine Lizenz
+Modelle, Texturen und Sounds in `assets/` stehen unter der [MIT-Lizenz](assets/LICENSE). Für den restlichen Code ist noch keine Lizenz
 festgelegt.
 
 ## 👥 Autoren

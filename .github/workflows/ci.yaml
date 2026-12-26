@@ -53,6 +53,6 @@ jobs:
       - name: Upload add-on for testing
         uses: actions/upload-artifact@v7
         with:
-          name: CyberEnteCars
-          path: build/CyberEnteCars.mcaddon
+          name: CyberEnte
+          path: build/CyberEnte.mcaddon
           if-no-files-found: error
