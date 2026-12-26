@@ -1,0 +1,97 @@
+# 🚗 CyberEnte Cars
+
+[![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-cars?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-cars/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-cars/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-cars/actions/workflows/ci.yaml)
+
+> Sechs fahrbare Autos als Add-on für die **Minecraft Bedrock Edition** (Handy, Konsole, Windows). Läuft ohne Server,
+> ohne Plugin und ohne Experimente.
+
+![Die sechs Autos](images/preview.png)
+
+- 🚙 Sechs Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen
+- 🎨 12 Farben
+- 📢 Sechs Hupen
+- ⏱️ Tacho beim Fahren
+- 🌍 Deutsch und Englisch
+
+**Stand:** frühe Version. Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
+
+## 📥 Installation
+
+Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
+
+1. Lade [CyberEnteCars.mcaddon](https://github.com/keksgauner/minecraft-cyberente-cars/releases/latest/download/CyberEnteCars.mcaddon)
+   herunter und öffne die Datei mit Minecraft.
+2. Aktiviere in den Welteinstellungen das Verhaltenspaket und das Ressourcenpaket „CyberEnte Autos“.
+3. Such im Kreativinventar nach „Sportwagen“ und tippe damit auf den Boden.
+
+## 🎮 Steuerung
+
+| Aktion | So geht es |
+|---|---|
+| Fahren | einsteigen und normal laufen, das Auto lenkt in Blickrichtung |
+| Hupen | als Fahrer angreifen/schlagen (am PC Linksklick) |
+| Aussteigen | schleichen oder springen |
+| Menü | neben dem Auto schleichen und es antippen: Farbe, Hupe, Einpacken |
+
+## 🔨 Rezepte
+
+An der Werkbank, die Zutat **X** bestimmt das Auto:
+
+| | | |
+|---|---|---|
+| **X** | Glas | **X** |
+| Eisenbarren | Redstone-Block | Eisenbarren |
+| Leder | | Leder |
+
+| Auto | Zutat X | Tempo (geplant) |
+|---|---|---|
+| Klassisches Auto | Eisenbarren | 43 km/h |
+| Sportwagen | Goldbarren | 72 km/h |
+| Limousine | Kupferbarren | 54 km/h |
+| Kleinwagen | Quarz | 36 km/h |
+| Bus | Truhe | 32 km/h |
+| Raumauto | Diamant | 43 km/h |
+
+## ⚠️ Bekannte Grenzen
+
+- Die Autos sind nicht für Wasser gemacht.
+- Jeder Mitspieler kann jedes leere Auto einpacken.
+
+## 🧪 Kompilieren aus dem Quellcode
+
+Voraussetzungen: Python ab 3.11 und Node.js ab 24.
+
+```bash
+git clone https://github.com/keksgauner/minecraft-cyberente-cars.git
+cd minecraft-cyberente-cars
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+npm ci
+npm run build      # build/CyberEnteCars.mcaddon
+npm test           # Spiellogik in einer Simulation
+npm run validate   # Mojangs Add-on-Prüfung
+```
+
+- `src/main.js`: Spiellogik (Script API)
+- `scripts/build.py`: erzeugt daraus und aus `assets/` die beiden Pakete, Rezepte, Texte und Bilder
+- `assets/`: Modelle, Texturen, Sounds und Sitzplätze aus dem
+  [CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack)
+
+## 🚀 Neue Version veröffentlichen
+
+`npm version patch --no-git-tag-version` ausführen, committen und nach `master` bringen. GitHub baut das Add-on dann
+selbst, setzt den Tag `v<Version>` und erstellt das Release mit Änderungsliste. Ohne neue Version passiert nichts.
+Minecraft nimmt ein Update nur mit höherer Version an.
+
+## 📄 Lizenz
+
+Die Dateien in `assets/` stehen unter der [MIT-Lizenz](assets/LICENSE). Für den restlichen Code ist noch keine Lizenz
+festgelegt.
+
+## 👥 Autoren
+
+- 🐤 [@CyberEnte](https://www.github.com/cyberente)
+- 🍪 [@KeksGauner](https://www.github.com/keksgauner)
+
+Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.

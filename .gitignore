@@ -1,0 +1,16 @@
+# Build output
+build/
+*.mcaddon
+*.zip
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

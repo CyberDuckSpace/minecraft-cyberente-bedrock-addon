@@ -1,0 +1,15 @@
+{
+    "name": "minecraft-cyberente-cars",
+    "version": "0.1.1",
+    "private": true,
+    "description": "Sechs fahrbare Autos als Add-on für die Minecraft Bedrock Edition.",
+    "type": "module",
+    "scripts": {
+        "build": "python3 scripts/build.py",
+        "test": "node --test tests/*.test.js",
+        "validate": "mct validate addon -i build/packs -o build/validation"
+    },
+    "devDependencies": {
+        "@minecraft/creator-tools": "0.23.1"
+    }
+}
