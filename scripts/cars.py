@@ -5,6 +5,7 @@ import math
 import struct
 from pathlib import Path
 
+import car_animations
 from addon import ROOT, Addon, read_json
 from PIL import Image
 from render import render
@@ -19,7 +20,6 @@ COLORS = ["red", "blue", "light_blue", "green", "yellow", "orange", "purple", "p
 HORNS = ["classic", "melody", "siren", "truck", "bell", "boat"]
 HARMLESS = ["fall", "suffocation", "drowning", "fire", "fire_tick", "lava", "contact", "freezing", "magma", "campfire"]
 SEAT_HEIGHT = 0.3
-TICKS_PER_SECOND = 20
 PIXELS_PER_BLOCK = 16
 ITEM_ICON_SIZE = 32
 
@@ -27,7 +27,7 @@ ITEM_ICON_SIZE = 32
 def add_cars(addon: Addon):
     _add_horns(addon)
     _add_colors(addon)
-    _add_ram_animation(addon)
+    addon.write(addon.resources / f"animations/{NS}.animation.json", car_animations.animations(NS))
     _add_script_data(addon)
     for name, car in CARS.items():
         _add_entity(addon, name, car)
@@ -83,30 +83,16 @@ def _add_colors(addon: Addon):
     )
 
 
-def _add_ram_animation(addon: Addon):
-    """The script plays it when the ram strikes. -Z is the front of the models."""
-    positions = {"0.0": [0, 0, 0], "0.1": [0, 0, -10], "0.4": [0, 0, 0]}
-    addon.write(
-        addon.resources / f"animations/{NS}.animation.json",
-        {
-            "format_version": "1.8.0",
-            "animations": {
-                f"animation.{NS}.strike": {"animation_length": 0.4, "bones": {"car_ram": {"position": positions}}}
-            },
-        },
-    )
-
-
 def _add_script_data(addon: Addon):
     """Gives the script the same lists. A horn is blocked for as long as its sound takes."""
     rams = [f"{NS}:{name}" for name, car in CARS.items() if car.get("ram")]
     horns = [
-        {"id": horn, "ticks": math.ceil(_seconds(ASSETS / f"sounds/{horn}.ogg") * TICKS_PER_SECOND)} for horn in HORNS
+        {"id": horn, "ticks": math.ceil(_seconds(ASSETS / f"sounds/{horn}.ogg") * car_animations.TICKS_PER_SECOND)} for horn in HORNS
     ]
     addon.write(
         addon.behavior / "scripts/cars/generated.js",
         f"export const COLORS = {json.dumps(COLORS)};\nexport const HORNS = {json.dumps(horns)};\n"
-        f"export const RAM_CARS = {json.dumps(rams)};\n",
+        f"export const RAM_CARS = {json.dumps(rams)};\nexport const BITE_DELAY_TICKS = {car_animations.BITE_TICK};\n",
     )
 
 
@@ -124,6 +110,7 @@ def _add_entity(addon: Addon, name: str, car: dict):
                     "textures": {color: f"textures/{FILES}/{color}" for color in COLORS},
                     "geometry": {"default": f"geometry.{NS}.{name}"},
                     "render_controllers": [f"controller.render.{NS}"],
+                    **(car_animations.client_entity(NS) if car.get("ram") else {}),
                 }
             },
         },
@@ -179,17 +166,17 @@ def _geometry(name: str) -> dict:
     source = read_json(ASSETS / f"models/{name}.geo.json")["minecraft:geometry"][0]
     driver_x, driver_z = (blocks * PIXELS_PER_BLOCK for blocks in CARS[name]["seats"][0])
 
-    def centered(cube: dict) -> dict:
-        x, y, z = cube["origin"]
-        return {**cube, "origin": [round(x - driver_x, 3), y, round(z - driver_z, 3)]}
+    def centered(position: list) -> list:
+        x, y, z = position
+        return [round(x - driver_x, 3), y, round(z - driver_z, 3)]
 
     bones = []
     for source_bone in source["bones"]:
-        bone = {"name": source_bone["name"], "pivot": [0, 0, 0]}
+        bone = {"name": source_bone["name"], "pivot": centered(source_bone["pivot"])}
         if "parent" in source_bone:
             bone["parent"] = source_bone["parent"]
         if source_bone.get("cubes"):
-            bone["cubes"] = [centered(cube) for cube in source_bone["cubes"]]
+            bone["cubes"] = [{**cube, "origin": centered(cube["origin"])} for cube in source_bone["cubes"]]
         bones.append(bone)
     return {
         "format_version": "1.16.0",

@@ -6,6 +6,7 @@ import { test } from "node:test";
 // Runs the built script with a small fake of the Minecraft API.
 const listeners = {};
 const intervals = [];
+let timeouts = [];
 let players = [];
 // An event can have several listeners, like the horn and the ram.
 function subscribe(name, callback) {
@@ -24,7 +25,7 @@ globalThis.fakeMinecraft = {
             this.typeId = typeId;
         }
     },
-    system: { currentTick: 0, beforeEvents: signals, runInterval: (callback, ticks) => intervals.push({ callback, ticks }), run: (callback) => callback() },
+    system: { currentTick: 0, beforeEvents: signals, runInterval: (callback, ticks) => intervals.push({ callback, ticks }), runTimeout: (callback, ticks) => timeouts.push({ callback, ticks }), run: (callback) => callback() },
     world: { beforeEvents: signals, afterEvents: signals, getAllPlayers: () => players },
 };
 const FAKES = {
@@ -44,7 +45,7 @@ await import(new URL("CyberEnte_BP/scripts/main.js", PACKS));
 
 function sitInCar(seat = 0) {
     const sounds = [];
-    const player = { id: "driver" };
+    const player = { id: "driver", isValid: true };
     const riders = [{ id: "someone" }, { id: "someone else" }];
     riders[seat] = player;
     const car = {
@@ -84,12 +85,15 @@ function battleCar(mobs = []) {
     const car = player.getComponent().entityRidingOn;
     const queries = [];
     const animations = [];
+    const particles = [];
+    timeouts = [];
     Object.assign(car, {
         typeId: "cyberente_cars:battle",
         getRotation: () => ({ y: 0 }),
         playAnimation: (name) => animations.push(name),
     });
     car.dimension.getEntities = (query) => (queries.push(query), mobs);
+    car.dimension.spawnParticle = (id, location) => particles.push({ id, location });
     player.onScreenDisplay = { setActionBar() {} };
     const drive = (blocks) => {
         players = [player];
@@ -99,7 +103,8 @@ function battleCar(mobs = []) {
         players = [];
     };
     const strike = () => listeners.playerSwingStart({ player, swingSource: "Attack" });
-    return { player, car, queries, animations, drive, strike };
+    const bite = () => timeouts.splice(0).forEach(({ callback }) => callback());
+    return { player, car, queries, animations, particles, drive, strike, bite };
 }
 
 function mob({ tamed = false } = {}) {
@@ -117,17 +122,39 @@ function mob({ tamed = false } = {}) {
 
 test("the ram hurts mobs in front of the car and needs time to reload", () => {
     const zombie = mob();
-    const { strike, queries, animations } = battleCar([zombie]);
+    const { strike, bite, queries, animations, particles } = battleCar([zombie]);
     strike();
     strike();
+    assert.deepEqual(zombie.hits, [], "the mouth opens first");
+    assert.deepEqual(timeouts.map(({ ticks }) => ticks), [5]);
+    bite();
+    assert.deepEqual(particles.map(({ location }) => location), [{ x: 0, y: 0.5, z: 2.9 }]);
     assert.deepEqual(zombie.hits, [[10, "driver"]]);
     assert.ok(zombie.pushes[0].z > 0, "pushed forward");
     assert.equal(queries[0].location.z, 2.5);
     assert.deepEqual(animations, ["animation.cyberente_cars.strike"]);
     globalThis.fakeMinecraft.system.currentTick = 20;
     strike();
+    bite();
     globalThis.fakeMinecraft.system.currentTick = 0;
     assert.equal(zombie.hits.length, 2);
+});
+
+test("a car that is gone does not bite", () => {
+    const zombie = mob();
+    const { car, strike, bite } = battleCar([zombie]);
+    strike();
+    car.isValid = false;
+    bite();
+    assert.deepEqual(zombie.hits, []);
+});
+
+test("every animated bone is in the model of the battle car", () => {
+    const readPack = (path) => JSON.parse(readFileSync(new URL(`CyberEnte_RP/${path}`, PACKS)));
+    const [{ bones }] = readPack("models/entity/cyberente_cars.battle.geo.json")["minecraft:geometry"];
+    const names = new Set(bones.map(({ name }) => name));
+    const { animations } = readPack("animations/cyberente_cars.animation.json");
+    for (const animation of Object.values(animations)) for (const bone of Object.keys(animation.bones)) assert.ok(names.has(bone), bone);
 });
 
 test("driving fast into mobs hurts them, driving slowly or backwards does not", () => {
@@ -141,8 +168,9 @@ test("driving fast into mobs hurts them, driving slowly or backwards does not", 
 
 test("pets, villagers and players are safe", () => {
     const wolf = mob({ tamed: true });
-    const { strike, drive, queries } = battleCar([wolf]);
+    const { strike, bite, drive, queries } = battleCar([wolf]);
     strike();
+    bite();
     drive(0.75);
     assert.deepEqual(wolf.hits, []);
     assert.equal(queries.length, 2);
@@ -151,9 +179,10 @@ test("pets, villagers and players are safe", () => {
 
 test("other cars have no ram", () => {
     const zombie = mob();
-    const { car, strike, drive } = battleCar([zombie]);
+    const { car, strike, bite, drive } = battleCar([zombie]);
     car.typeId = "cyberente_cars:sports";
     strike();
+    bite();
     drive(0.75);
     assert.deepEqual(zombie.hits, []);
 });
