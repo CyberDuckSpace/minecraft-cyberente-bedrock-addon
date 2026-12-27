@@ -39,15 +39,15 @@ Sieben Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen 
 |---|---|
 | Fahren | einsteigen und normal laufen, das Auto lenkt in Blickrichtung |
 | Hupen | als Fahrer angreifen/schlagen (am PC Linksklick) |
-| Ramme (nur Kampfauto) | wie Hupen: angreifen/schlagen |
+| Zubeißen (nur Kampfauto) | wie Hupen: angreifen/schlagen |
 | Aussteigen | schleichen oder springen |
 | Menü | neben dem Auto schleichen und es antippen: Farbe, Hupe, Einpacken |
 
 ### ⚔️ Kampfauto
 
 - **Rammen:** Ab 14 km/h verletzt es Mobs, die im Weg stehen. Bei Vollgas (54 km/h) reicht es für einen Zombie.
-- **Ramme:** Beim Angreifen schießt sie nach vorne und macht 5 Herzen Schaden, höchstens einmal pro Sekunde. Dabei hupt das
-  Auto.
+- **Maul:** Beim Angreifen reißt es auf, schießt nach vorne und beißt zu. Das macht 5 Herzen Schaden,
+  höchstens einmal pro Sekunde. Dabei hupt das Auto.
 - **Sicher sind** gezähmte Tiere, Dorfbewohner und andere Spieler.
 
 Für die Java Edition gibt es das Kampfauto im
@@ -96,7 +96,7 @@ npm run validate   # Mojangs Addon-Prüfung
 | Ordner | Inhalt |
 |---|---|
 | `src/<feature>/` | Spiellogik (Script API), `src/main.js` meldet die Features an |
-| `scripts/` | `build.py` baut alles, `addon.py` ist der gemeinsame Teil, dazu eine Datei je Feature (`cars.py`) |
+| `scripts/` | `build.py` baut alles, `addon.py` ist der gemeinsame Teil, dazu je Feature eigene Dateien (`cars.py`, `car_animations.py`) |
 | `assets/<feature>/` | Werte, Modelle, Texturen, Sounds und Texte (`texts/*.lang`) |
 
 Neues Feature: je einen Ordner in `src/` und `assets/` und eine Datei in `scripts/` anlegen, dann in `src/main.js` und
