@@ -26,13 +26,7 @@ Für die Java Edition gibt es das Kampfauto im
 
 ## 🔨 Rezepte
 
-An der Werkbank, die Zutat **X** bestimmt das Auto:
-
-| | | |
-|---|---|---|
-| **X** | Glas | **X** |
-| Eisenbarren | Redstone-Block | Eisenbarren |
-| Leder | | Leder |
+An der Werkbank, die Zutat **X** oben links und rechts bestimmt das Auto. [Bilder aller Rezepte](../README.md#-rezepte)
 
 | Auto | Zutat X | Tempo (geplant) |
 |---|---|---|
