@@ -285,5 +285,5 @@ test("both packs have the version of package.json", () => {
         assert.equal(manifest.header.version.join("."), version.split("-")[0]);
         for (const { uuid, version: needed } of manifest.dependencies) if (uuid) assert.deepEqual(needed, manifest.header.version);
     }
-    assert.ok(existsSync(new URL("../CyberEnte.mcaddon", PACKS)));
+    assert.ok(existsSync(new URL(`../CyberEnte-bedrock-${version}-mc1.26.0.mcaddon`, PACKS)));
 });

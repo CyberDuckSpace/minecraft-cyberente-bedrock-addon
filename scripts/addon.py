@@ -27,9 +27,20 @@ def _uuid(name: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{UUID_BASE}/{name}"))
 
 
+def _full_version() -> str:
+    """package.json is the only place for the version."""
+    return read_json(ROOT / "package.json")["version"]
+
+
 def _version() -> list[int]:
-    """package.json is the only place for the version. Minecraft only accepts numbers, a suffix (-beta) is cut off."""
-    return [int(number) for number in read_json(ROOT / "package.json")["version"].split("-")[0].split(".")]
+    """Minecraft only accepts numbers, a suffix (-beta) is cut off."""
+    return [int(number) for number in _full_version().split("-")[0].split(".")]
+
+
+def file_name() -> str:
+    """The add-on file with its version and the oldest Minecraft it runs on."""
+    minecraft = ".".join(map(str, MIN_ENGINE_VERSION))
+    return f"{NAME}-bedrock-{_full_version()}-mc{minecraft}.mcaddon"
 
 
 class Addon:

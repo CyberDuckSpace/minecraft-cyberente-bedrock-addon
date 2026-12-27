@@ -54,5 +54,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: CyberEnte
-          path: build/CyberEnte.mcaddon
+          path: build/CyberEnte-bedrock-*.mcaddon
           if-no-files-found: error

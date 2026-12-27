@@ -17,7 +17,7 @@ Frühe Version: Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 
 Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 
-1. Lade [CyberEnte.mcaddon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest/download/CyberEnte.mcaddon)
+1. Lade [`CyberEnte-bedrock-<Version>-mc<Minecraft>.mcaddon`](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
    herunter und öffne die Datei mit Minecraft.
 2. Aktiviere in den Welteinstellungen das Verhaltenspaket und das Ressourcenpaket „CyberEnte“.
 
@@ -33,7 +33,7 @@ Schon eine ältere Version drauf? Dann [so aktualisieren](docs/update.md), sonst
 Mit Python ab 3.11 und Node.js ab 24, Einrichtung in [Entwickeln](docs/development.md):
 
 ```bash
-npm run build      # build/CyberEnte.mcaddon
+npm run build      # build/CyberEnte-bedrock-*.mcaddon
 npm test           # Spiellogik in einer Simulation
 npm run validate   # Mojangs Addon-Prüfung
 ```
