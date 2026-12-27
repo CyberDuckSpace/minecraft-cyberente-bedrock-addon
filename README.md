@@ -1,9 +1,9 @@
-# 🦆 CyberEnte Bedrock-Add-on
+# 🦆 CyberEnte Bedrock-Addon
 
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions/workflows/ci.yaml)
 
-> Ein **Add-on für die Minecraft Bedrock Edition** (Handy, Konsole, Windows), gemacht für den privaten CyberEnte-Server.
+> Ein **Addon für die Minecraft Bedrock Edition** (Handy, Konsole, Windows), gemacht für den privaten CyberEnte-Server.
 > Läuft auch ohne Server, ohne Plugin und ohne Experimente. Den Anfang machen sieben fahrbare Autos, weitere Inhalte können folgen.
 
 **Stand:** frühe Version. Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
@@ -19,7 +19,7 @@ Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 
 ### 🔄 Aktualisieren
 
-Das Add-on behält immer dieselben IDs. Zwei Einträge „CyberEnte“ sind normal: ein Verhaltens- und ein Ressourcenpaket.
+Das Addon behält immer dieselben IDs. Zwei Einträge „CyberEnte“ sind normal: ein Verhaltens- und ein Ressourcenpaket.
 Stehen dort mehr, sind es ältere Versionen.
 
 1. Mach eine Kopie der Welt und öffne sie bis zum letzten Schritt nicht, sonst können aufgestellte Autos verschwinden.
@@ -51,7 +51,7 @@ Sieben Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen 
 - **Sicher sind** gezähmte Tiere, Dorfbewohner und andere Spieler.
 
 Für die Java Edition gibt es das Kampfauto im
-[Java-Add-on](https://github.com/keksgauner/minecraft-cyberente-java-addon).
+[Java-Addon](https://github.com/keksgauner/minecraft-cyberente-java-addon).
 
 ### 🔨 Rezepte
 
@@ -90,7 +90,7 @@ pip install -r requirements.txt
 npm ci
 npm run build      # build/CyberEnte.mcaddon
 npm test           # Spiellogik in einer Simulation
-npm run validate   # Mojangs Add-on-Prüfung
+npm run validate   # Mojangs Addon-Prüfung
 ```
 
 | Ordner | Inhalt |
@@ -107,7 +107,7 @@ Modelle, Texturen und Sounds der Autos stammen aus dem
 
 ## 🚀 Neue Version veröffentlichen
 
-`npm version patch --no-git-tag-version` ausführen, committen und nach `master` bringen. GitHub baut das Add-on dann
+`npm version patch --no-git-tag-version` ausführen, committen und nach `master` bringen. GitHub baut das Addon dann
 selbst, setzt den Tag `v<Version>` und erstellt das Release mit Änderungsliste. Ohne neue Version passiert nichts.
 Minecraft nimmt ein Update nur mit höherer Version an.
 
