@@ -20,7 +20,7 @@ on:
 
 env:
   # --- per repository -------------------------------------------------------
-  RELEASE_NAME: CyberEnte Bedrock-Add-on    # title: "<RELEASE_NAME> <tag>"
+  RELEASE_NAME: CyberEnte Bedrock-Addon     # title: "<RELEASE_NAME> <tag>"
   VERSION_COMMAND: jq -r .version package.json  # prints the version
   ARTIFACTS: |                              # one glob per line, ! excludes
     build/CyberEnte.mcaddon
