@@ -3,8 +3,8 @@
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions/workflows/ci.yaml)
 
-> Das Add-on von CyberEnte für die **Minecraft Bedrock Edition** (Handy, Konsole, Windows). Läuft ohne Server, ohne
-> Plugin und ohne Experimente. Den Anfang machen sieben fahrbare Autos, weitere Inhalte können folgen.
+> Ein **Add-on für die Minecraft Bedrock Edition** (Handy, Konsole, Windows), gemacht für den privaten CyberEnte-Server.
+> Läuft auch ohne Server, ohne Plugin und ohne Experimente. Den Anfang machen sieben fahrbare Autos, weitere Inhalte können folgen.
 
 **Stand:** frühe Version. Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 
@@ -41,7 +41,7 @@ Sieben Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen 
 - **Sicher sind** gezähmte Tiere, Dorfbewohner und andere Spieler.
 
 Für die Java Edition gibt es das Kampfauto im
-[Java-Add-on](https://github.com/keksgauner/minecraft-cyberente-java-addon-fabric).
+[Java-Add-on](https://github.com/keksgauner/minecraft-cyberente-java-addon).
 
 ### 🔨 Rezepte
 

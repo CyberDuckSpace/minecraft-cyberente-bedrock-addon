@@ -2,7 +2,7 @@
     "name": "minecraft-cyberente-bedrock-addon",
     "version": "0.1.4",
     "private": true,
-    "description": "Das Add-on von CyberEnte für die Minecraft Bedrock Edition. Den Anfang machen sieben fahrbare Autos.",
+    "description": "Ein Add-on für die Minecraft Bedrock Edition, für den privaten Server von CyberEnte. Mit sieben fahrbaren Autos.",
     "type": "module",
     "scripts": {
         "build": "python3 scripts/build.py",
