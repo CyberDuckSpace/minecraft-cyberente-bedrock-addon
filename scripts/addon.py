@@ -84,14 +84,10 @@ class Addon:
                     archive.write(file, file.relative_to(self._out))
 
     def _write_texts(self):
-        """Joins assets/<feature>/texts/<language>.lang of all features. Both packs need the texts.
-
-        {version} in a text becomes the version of the add-on.
-        """
-        version = ".".join(map(str, self._version))
+        """Joins assets/<feature>/texts/<language>.lang of all features. Both packs need the texts."""
         for language in LANGUAGES:
             files = sorted((ROOT / "assets").glob(f"*/texts/{language}.lang"))
-            text = "".join(file.read_text(encoding="utf-8") for file in files).replace("{version}", version)
+            text = "".join(file.read_text(encoding="utf-8") for file in files)
             for pack in (self.behavior, self.resources):
                 self.write(pack / f"texts/{language}.lang", text)
         for pack in (self.behavior, self.resources):
