@@ -23,10 +23,10 @@ env:
   RELEASE_NAME: CyberEnte Bedrock-Addon     # title: "<RELEASE_NAME> <tag>"
   VERSION_COMMAND: jq -r .version package.json  # prints the version
   ARTIFACTS: |                              # one glob per line, ! excludes
-    build/CyberEnte.mcaddon
+    build/CyberEnte-bedrock-*.mcaddon
   NOTES_HEADER: |                           # markdown above the changelog
     ## Installation
-    `CyberEnte.mcaddon` herunterladen, mit Minecraft Bedrock (ab 1.26.0) öffnen und beide Pakete in der Welt aktivieren.
+    `CyberEnte-bedrock-<Version>-mc<Minecraft>.mcaddon` herunterladen, mit Minecraft Bedrock (ab 1.26.0) öffnen und beide Pakete in der Welt aktivieren.
   # ---------------------------------------------------------------------------
 
 permissions:

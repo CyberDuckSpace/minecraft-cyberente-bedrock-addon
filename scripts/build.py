@@ -2,7 +2,7 @@
 
 import shutil
 
-from addon import NAME, ROOT, Addon
+from addon import ROOT, Addon, file_name
 from PIL import Image
 
 from cars import add_cars, picture, preview
@@ -22,7 +22,7 @@ def main():
     addon = Addon(OUT / "packs")
     add_cars(addon)
     addon.finish(pack_icon())
-    addon.package(OUT / f"{NAME}.mcaddon")
+    addon.package(OUT / file_name())
     preview().save(OUT / "preview.png")
 
 

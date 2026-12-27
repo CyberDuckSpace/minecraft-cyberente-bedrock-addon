@@ -8,7 +8,7 @@ cd minecraft-cyberente-bedrock-addon
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 npm ci
-npm run build      # build/CyberEnte.mcaddon
+npm run build      # build/CyberEnte-bedrock-*.mcaddon
 npm test           # Spiellogik in einer Simulation
 npm run validate   # Mojangs Addon-Prüfung
 ```
