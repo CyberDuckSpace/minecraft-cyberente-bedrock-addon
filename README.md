@@ -3,8 +3,7 @@
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=CI&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions/workflows/ci.yaml)
 
-> Ein **Addon für die Minecraft Bedrock Edition** (Handy, Konsole, Windows), gemacht für den privaten CyberEnte-Server.
-> Läuft auch ohne Server, ohne Plugin und ohne Experimente. Den Anfang machen sieben fahrbare Autos, weitere Inhalte können folgen.
+> CyberEnte Bedrock-Addon – Addon für die Bedrock Edition von Minecraft. Für den CyberEnte-Server.
 
 **Stand:** frühe Version. Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 
