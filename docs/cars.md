@@ -24,20 +24,6 @@ Sieben Autos mit eigenem Tempo und 2 bis 6 Sitzplätzen, 12 Farben, sechs Hupen 
 Für die Java Edition gibt es das Kampfauto im
 [Java-Addon](https://github.com/keksgauner/minecraft-cyberente-java-addon).
 
-## 🔨 Rezepte
-
-An der Werkbank, die Zutat **X** oben links und rechts bestimmt das Auto. [Bilder aller Rezepte](../README.md#-rezepte)
-
-| Auto | Zutat X | Tempo (geplant) |
-|---|---|---|
-| Klassisches Auto | Eisenbarren | 43 km/h |
-| Sportwagen | Goldbarren | 72 km/h |
-| Limousine | Kupferbarren | 54 km/h |
-| Kleinwagen | Quarz | 36 km/h |
-| Bus | Truhe | 32 km/h |
-| Raumauto | Diamant | 43 km/h |
-| Kampfauto | Eisenschwert | 54 km/h |
-
 ## ⚠️ Bekannte Grenzen
 
 - Die Autos sind nicht für Wasser gemacht.
