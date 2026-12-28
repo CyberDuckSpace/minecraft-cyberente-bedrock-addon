@@ -66,10 +66,13 @@ class Addon:
         self.copy(source, self.resources / f"{target}.ogg")
         self._sounds[sound_id] = {"category": "neutral", "max_distance": 48.0, "sounds": [target]}
 
-    def add_item_icon(self, icon_id: str, picture: Image.Image, target: str):
+    def add_picture(self, picture: Image.Image, target: str):
         path = self.resources / f"{target}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
         picture.save(path)
+
+    def add_item_icon(self, icon_id: str, picture: Image.Image, target: str):
+        self.add_picture(picture, target)
         self._item_icons[icon_id] = {"textures": target}
 
     def finish(self, pack_icon: Image.Image):

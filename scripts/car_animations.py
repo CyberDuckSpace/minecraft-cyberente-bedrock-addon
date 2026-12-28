@@ -1,4 +1,4 @@
-"""Animations of the battle car: the mouth that bites, wheels that roll and steer.
+"""Animations of the battle car: the mouth that bites, wheels that roll and steer (see car_motion.py).
 
 -Z is the front of the models. Turning around X: above 0 = the front goes down. Around Y: above 0 = to the right.
 """
@@ -21,19 +21,10 @@ LOWER_JAW_ANGLE = 18
 WHEEL_RADIUS = 0.3125  # blocks
 # Faster wheels would look like they stand still or roll backwards.
 MAX_ROLL_PER_SECOND = 1200
-MAX_STEERING_ANGLE = 30
-FULL_STEERING_TURN = 100  # degrees per second
-STEERING_SPEED = 8
 
 
 def animations(namespace: str) -> dict:
-    return {
-        "format_version": "1.8.0",
-        "animations": {
-            f"animation.{namespace}.strike": _strike(),
-            f"animation.{namespace}.wheels": _wheels(),
-        },
-    }
+    return {f"animation.{namespace}.strike": _strike(), f"animation.{namespace}.wheels": _wheels()}
 
 
 def client_entity(namespace: str) -> dict:
@@ -41,7 +32,7 @@ def client_entity(namespace: str) -> dict:
     return {
         "animations": {"wheels": f"animation.{namespace}.wheels"},
         "scripts": {
-            "initialize": ["v.roll = 0;", "v.steering = 0;", "v.last_yaw = q.body_y_rotation;"],
+            "initialize": ["v.roll = 0;"],
             "pre_animation": _wheel_variables(),
             "animate": ["wheels"],
         },
@@ -80,17 +71,7 @@ def _wheels() -> dict:
 
 def _wheel_variables() -> list[str]:
     roll_per_block = round(math.degrees(1 / WHEEL_RADIUS), 2)
-    angle_per_turn = MAX_STEERING_ANGLE / FULL_STEERING_TURN
     return [
-        "v.forward = q.position_delta(2) * math.cos(q.body_y_rotation)"
-        " - q.position_delta(0) * math.sin(q.body_y_rotation);",
-        "v.direction = v.forward < 0 ? -1 : 1;",
         f"v.roll_speed = math.min(q.ground_speed * {roll_per_block}, {MAX_ROLL_PER_SECOND});",
         "v.roll = math.mod(v.roll + v.direction * v.roll_speed * q.delta_time, 360);",
-        "v.turn = q.delta_time > 0 ? math.min_angle(q.body_y_rotation - v.last_yaw) / q.delta_time : 0;",
-        "v.last_yaw = q.body_y_rotation;",
-        f"v.wanted_steering = math.clamp(v.direction * v.turn * {angle_per_turn},"
-        f" -{MAX_STEERING_ANGLE}, {MAX_STEERING_ANGLE});",
-        "v.steering = v.steering + (v.wanted_steering - v.steering)"
-        f" * math.min(q.delta_time * {STEERING_SPEED}, 1);",
     ]

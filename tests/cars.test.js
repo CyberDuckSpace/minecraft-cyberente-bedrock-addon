@@ -187,6 +187,24 @@ test("other cars have no ram", () => {
     assert.deepEqual(zombie.hits, []);
 });
 
+test("the script tells the client when it is dark around a driven car, and only when that changes", () => {
+    const { player } = sitInCar();
+    const car = player.getComponent().entityRidingOn;
+    const changes = [];
+    let brightness = 4;
+    let dark = false;
+    Object.assign(car, { getProperty: () => dark, setProperty: (name, value) => changes.push([name, (dark = value)]) });
+    Object.assign(car.dimension, { heightRange: { min: -64, max: 320 }, getLightLevel: ({ y }) => (assert.equal(y, 1), brightness) });
+    const [{ callback }] = intervals.filter(({ ticks }) => ticks === 10);
+    players = [player];
+    for (brightness of [4, 4, 9, 15, 15, 8, 7]) callback();
+    car.location = { x: 0, y: 400, z: 0 };
+    callback();
+    players = [];
+    assert.deepEqual(changes.map(([, value]) => value), [true, false, true]);
+    assert.ok(changes.every(([name]) => name === "cyberente_cars:dark"));
+});
+
 test("the jump button is not used, it makes the player leave the car", () => {
     assert.equal(listeners.playerButtonInput, undefined);
 });

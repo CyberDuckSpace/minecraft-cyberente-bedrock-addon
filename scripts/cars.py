@@ -6,28 +6,29 @@ import struct
 from pathlib import Path
 
 import car_animations
-from addon import ROOT, Addon, read_json
+import car_exhaust
+import car_lights
+import car_motion
+import car_steering
+from addon import Addon
+from car_model import ASSETS, BODY, CARS, NS, body_bones, geometry
+from car_night import night_preview
 from PIL import Image
 from render import render
 
-# Part of every id in the game. Never change it, or cars in existing worlds disappear.
-NS = "cyberente_cars"
 FILES = "cyberente/cars"
-ASSETS = ROOT / "assets/cars"
-CARS = read_json(ASSETS / "cars.json")
 # The position in the list is saved in every car: only add new entries at the end.
 COLORS = ["red", "blue", "light_blue", "green", "yellow", "orange", "purple", "pink", "black", "white", "gray", "cyan"]
 HORNS = ["classic", "melody", "siren", "truck", "bell", "boat"]
 HARMLESS = ["fall", "suffocation", "drowning", "fire", "fire_tick", "lava", "contact", "freezing", "magma", "campfire"]
 SEAT_HEIGHT = 0.3
-PIXELS_PER_BLOCK = 16
 ITEM_ICON_SIZE = 32
 
 
 def add_cars(addon: Addon):
     _add_horns(addon)
     _add_colors(addon)
-    addon.write(addon.resources / f"animations/{NS}.animation.json", car_animations.animations(NS))
+    _add_animations(addon)
     _add_script_data(addon)
     for name, car in CARS.items():
         _add_entity(addon, name, car)
@@ -45,6 +46,10 @@ def preview() -> Image.Image:
         row, column = divmod(index, 4)
         sheet.alpha_composite(picture(name, 370), (15 + column * 395, 5 + row * 375))
     return sheet.convert("RGB")
+
+
+def night() -> Image.Image:
+    return night_preview(_geometry, lambda name: Image.open(_texture(CARS[name]["icon_color"])))
 
 
 def _texture(color: str) -> Path:
@@ -67,6 +72,8 @@ def _add_colors(addon: Addon):
     for color in COLORS:
         addon.copy(_texture(color), addon.resources / f"textures/{FILES}/{color}.png")
         addon.copy(ASSETS / f"icons/{color}.png", addon.resources / f"textures/{FILES}/ui/{color}.png")
+    for kind, color in (("headlights", car_lights.WARM_WHITE), ("rear", car_lights.RED)):
+        addon.add_picture(car_lights.texture(color), f"textures/{FILES}/{kind}")
     addon.write(
         addon.resources / f"render_controllers/{NS}.render_controllers.json",
         {
@@ -77,10 +84,22 @@ def _add_colors(addon: Addon):
                     "geometry": "Geometry.default",
                     "materials": [{"*": "Material.default"}, {"car_glass": "Material.glass"}],
                     "textures": [f"Array.colors[q.property('{NS}:color')]"],
-                }
+                },
+                **car_lights.render_controllers(NS),
             },
         },
     )
+
+
+def _add_animations(addon: Addon):
+    addon.write(
+        addon.resources / f"animations/{NS}.animation.json",
+        {"format_version": "1.8.0", "animations": {**car_animations.animations(NS), **car_steering.animations(NS)}},
+    )
+    addon.write(
+        addon.resources / f"animation_controllers/{NS}.animation_controllers.json", car_exhaust.animation_controllers(NS)
+    )
+    addon.write(addon.resources / f"particles/{NS}.exhaust.particle.json", car_exhaust.particle(NS))
 
 
 def _add_script_data(addon: Addon):
@@ -97,24 +116,48 @@ def _add_script_data(addon: Addon):
 
 
 def _add_entity(addon: Addon, name: str, car: dict):
-    addon.write(addon.resources / f"models/entity/{NS}.{name}.geo.json", _geometry(name))
+    models = {name: _geometry(name)}
+    models.update({f"{name}.{kind}": model for kind, model in car_lights.models(NS, name).items()})
+    for file, model in models.items():
+        addon.write(addon.resources / f"models/entity/{NS}.{file}.geo.json", model)
     addon.write(addon.behavior / f"entities/{name}.behavior.json", _behavior(name, car))
     addon.write(
         addon.resources / f"entity/{name}.entity.json",
         {
             "format_version": "1.10.0",
             "minecraft:client_entity": {
-                "description": {
-                    "identifier": f"{NS}:{name}",
-                    "materials": {"default": "entity_alphatest_one_sided", "glass": "entity_alphablend"},
-                    "textures": {color: f"textures/{FILES}/{color}" for color in COLORS},
-                    "geometry": {"default": f"geometry.{NS}.{name}"},
-                    "render_controllers": [f"controller.render.{NS}"],
-                    **(car_animations.client_entity(NS) if car.get("ram") else {}),
-                }
+                "description": _merged(
+                    {
+                        "identifier": f"{NS}:{name}",
+                        "materials": {"default": "entity_alphatest_one_sided", "glass": "entity_alphablend"},
+                        "textures": {color: f"textures/{FILES}/{color}" for color in COLORS},
+                        "geometry": {"default": f"geometry.{NS}.{name}"},
+                        "render_controllers": [f"controller.render.{NS}"],
+                    },
+                    # The first one works out variables for the others
+                    car_motion.client_entity(),
+                    car_steering.client_entity(NS),
+                    car_animations.client_entity(NS) if car.get("ram") else {},
+                    car_exhaust.client_entity(NS, name),
+                    car_lights.client_entity(NS, FILES, name),
+                )
             },
         },
     )
+
+
+def _merged(*parts: dict) -> dict:
+    """Puts what each feature needs into one description: joins lists and objects."""
+    result = {}
+    for part in parts:
+        for key, value in part.items():
+            if isinstance(value, dict):
+                result[key] = _merged(result.get(key, {}), value)
+            elif isinstance(value, list):
+                result[key] = result.get(key, []) + value
+            else:
+                result[key] = value
+    return result
 
 
 def _add_item(addon: Addon, name: str, car: dict):
@@ -162,38 +205,13 @@ def _add_item(addon: Addon, name: str, car: dict):
 
 
 def _geometry(name: str) -> dict:
-    """Source models are centered on the driver, a standalone entity needs the middle of the car at 0/0."""
-    source = read_json(ASSETS / f"models/{name}.geo.json")["minecraft:geometry"][0]
-    driver_x, driver_z = (blocks * PIXELS_PER_BLOCK for blocks in CARS[name]["seats"][0])
-
-    def centered(position: list) -> list:
-        x, y, z = position
-        return [round(x - driver_x, 3), y, round(z - driver_z, 3)]
-
-    bones = []
-    for source_bone in source["bones"]:
-        bone = {"name": source_bone["name"], "pivot": centered(source_bone["pivot"])}
-        if "parent" in source_bone:
-            bone["parent"] = source_bone["parent"]
-        if source_bone.get("cubes"):
-            bone["cubes"] = [{**cube, "origin": centered(cube["origin"])} for cube in source_bone["cubes"]]
-        bones.append(bone)
-    return {
-        "format_version": "1.16.0",
-        "minecraft:geometry": [
-            {
-                "description": {
-                    "identifier": f"geometry.{NS}.{name}",
-                    "texture_width": 64,
-                    "texture_height": 32,
-                    "visible_bounds_width": 6,
-                    "visible_bounds_height": 4,
-                    "visible_bounds_offset": [0, 1, 0],
-                },
-                "bones": bones,
-            }
-        ],
-    }
+    """The source model with a steering wheel and exhaust pipes."""
+    bones = body_bones(name)
+    body = next(bone for bone in bones if bone["name"] == BODY)
+    body["cubes"] += car_exhaust.cubes(name)
+    if locators := car_exhaust.locators(name):
+        body["locators"] = locators
+    return geometry(f"geometry.{NS}.{name}", bones + car_steering.bones(name), (64, 32), car_lights.BOUNDS)
 
 
 def _behavior(name: str, car: dict) -> dict:
@@ -209,6 +227,8 @@ def _behavior(name: str, car: dict) -> dict:
                 "properties": {
                     f"{NS}:color": {"type": "int", "range": [0, len(COLORS) - 1], "default": 0, "client_sync": True},
                     f"{NS}:horn": {"type": "int", "range": [0, len(HORNS) - 1], "default": 0, "client_sync": False},
+                    # Set by the script: too dark to drive without headlights, also in a tunnel
+                    f"{NS}:dark": {"type": "bool", "default": False, "client_sync": True},
                 },
             },
             "components": {

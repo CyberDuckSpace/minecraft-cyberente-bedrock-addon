@@ -3,6 +3,10 @@
         "speed_kmh": 43.2,
         "ingredient": "iron_ingot",
         "icon_color": "red",
+        "steering_wheel": [17.6, -5.0],
+        "exhausts": [
+            [7.2, 2.6, 25.8]
+        ],
         "seats": [
             [0.35, 0.05],
             [-0.35, 0.05],
@@ -14,6 +18,11 @@
         "speed_kmh": 72.0,
         "ingredient": "gold_ingot",
         "icon_color": "yellow",
+        "steering_wheel": [15.5, -5.2],
+        "exhausts": [
+            [6.4, 4.2, 28.2],
+            [-6.4, 4.2, 28.2]
+        ],
         "seats": [
             [0.35, -0.1],
             [-0.35, -0.1]
@@ -23,6 +32,11 @@
         "speed_kmh": 54.0,
         "ingredient": "copper_ingot",
         "icon_color": "blue",
+        "steering_wheel": [17.6, -6.6],
+        "exhausts": [
+            [8, 2.6, 32.2],
+            [-8, 2.6, 32.2]
+        ],
         "seats": [
             [0.37, 0.1],
             [-0.37, 0.1],
@@ -34,6 +48,10 @@
         "speed_kmh": 36.0,
         "ingredient": "quartz",
         "icon_color": "cyan",
+        "steering_wheel": [17.6, -4.0],
+        "exhausts": [
+            [5, 2.6, 22.6]
+        ],
         "seats": [
             [0.33, -0.2],
             [-0.33, -0.2]
@@ -43,6 +61,10 @@
         "speed_kmh": 32.4,
         "ingredient": "chest",
         "icon_color": "orange",
+        "steering_wheel": [20.8, -16.6],
+        "exhausts": [
+            [7, 2.6, 29.0]
+        ],
         "seats": [
             [0.4, 0.6],
             [-0.4, 0.6],
@@ -56,6 +78,8 @@
         "speed_kmh": 43.2,
         "ingredient": "diamond",
         "icon_color": "white",
+        "steering_wheel": [16.0, -6.5],
+        "exhausts": [],
         "seats": [
             [0.32, 0.0],
             [-0.32, 0.0]
@@ -66,6 +90,11 @@
         "ingredient": "iron_sword",
         "icon_color": "orange",
         "ram": true,
+        "steering_wheel": [17.0, -3.0],
+        "exhausts": [
+            [7, 3.0, 28.4],
+            [-7, 3.0, 28.4]
+        ],
         "seats": [
             [0.31, -0.25],
             [-0.31, -0.25]
