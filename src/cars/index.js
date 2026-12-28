@@ -1,3 +1,4 @@
+import { registerHeadlights } from "./headlights.js";
 import { Horn } from "./horn.js";
 import { registerMenu } from "./menu.js";
 import { registerPlacement } from "./placement.js";
@@ -11,4 +12,5 @@ export function registerCars() {
     registerMenu(horn);
     registerPlacement();
     registerSpeedometer();
+    registerHeadlights();
 }

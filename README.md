@@ -9,7 +9,7 @@
 
 ## 📦 Inhalt
 
-- 🚗 [Sieben Autos](docs/cars.md) zum Craften, Fahren und Umfärben. Das Kampfauto beißt zu
+- 🚗 [Sieben Autos](docs/cars.md) zum Craften, Fahren und Umfärben, mit Licht im Dunkeln. Das Kampfauto beißt zu
 
 Frühe Version: Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 

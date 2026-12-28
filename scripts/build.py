@@ -5,7 +5,7 @@ import shutil
 from addon import ROOT, Addon, file_name
 from PIL import Image
 
-from cars import add_cars, picture, preview
+from cars import add_cars, night, picture, preview
 
 OUT = ROOT / "build"
 SKY_BLUE = (111, 190, 232, 255)
@@ -24,6 +24,7 @@ def main():
     addon.finish(pack_icon())
     addon.package(OUT / file_name())
     preview().save(OUT / "preview.png")
+    night().save(OUT / "preview-night.png")
 
 
 if __name__ == "__main__":
