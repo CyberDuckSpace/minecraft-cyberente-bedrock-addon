@@ -16,11 +16,14 @@ npm run validate   # Mojangs Addon-Prüfung
 | Ordner | Inhalt |
 |---|---|
 | `src/<feature>/` | Spiellogik (Script API), `src/main.js` meldet die Features an |
-| `scripts/` | `build.py` baut alles, `addon.py` ist der gemeinsame Teil, dazu je Feature eigene Dateien (`cars.py`, `car_animations.py`) |
+| `scripts/` | `build.py` baut alles, `addon.py` ist der gemeinsame Teil, dazu je Feature eigene Dateien (`cars.py`, `car_lights.py`, `car_exhaust.py` …) |
 | `assets/<feature>/` | Werte, Modelle, Texturen, Sounds und Texte (`texts/*.lang`) |
 
 Neues Feature: je einen Ordner in `src/` und `assets/` und eine Datei in `scripts/` anlegen, dann in `src/main.js` und
 `scripts/build.py` eintragen. Texte sammelt der Build selbst ein.
+
+Neues Auto: Modell, dazu Werte, Lenkrad und Auspuff in `assets/cars/cars.json` (Pixel ab Automitte, −Z ist vorne). Die Lampen
+findet der Build selbst. Wo alles sitzt, zeigt `build/preview-night.png`.
 
 Modelle, Texturen und Sounds der Autos stammen aus dem
 [CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack).
