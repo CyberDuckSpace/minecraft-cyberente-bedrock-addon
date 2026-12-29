@@ -5,6 +5,7 @@ import shutil
 from addon import ROOT, Addon, file_name
 from PIL import Image
 
+import server_car
 from cars import add_cars, night, picture, preview
 
 OUT = ROOT / "build"
@@ -23,6 +24,7 @@ def main():
     add_cars(addon)
     addon.finish(pack_icon())
     addon.package(OUT / file_name())
+    server_car.export(OUT / "server")
     preview().save(OUT / "preview.png")
     night().save(OUT / "preview-night.png")
 

@@ -23,6 +23,11 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def write_json(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def _uuid(name: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{UUID_BASE}/{name}"))
 
@@ -54,9 +59,11 @@ class Addon:
 
     def write(self, path: Path, data):
         """Text is written as it is, everything else as JSON."""
+        if not isinstance(data, str):
+            write_json(path, data)
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
-        text = data if isinstance(data, str) else json.dumps(data, indent=4, ensure_ascii=False) + "\n"
-        path.write_text(text, encoding="utf-8")
+        path.write_text(data, encoding="utf-8")
 
     def copy(self, source: Path, target: Path):
         target.parent.mkdir(parents=True, exist_ok=True)

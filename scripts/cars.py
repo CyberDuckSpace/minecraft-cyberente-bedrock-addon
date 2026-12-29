@@ -126,7 +126,7 @@ def _add_entity(addon: Addon, name: str, car: dict):
         {
             "format_version": "1.10.0",
             "minecraft:client_entity": {
-                "description": _merged(
+                "description": merged(
                     {
                         "identifier": f"{NS}:{name}",
                         "materials": {"default": "entity_alphatest_one_sided", "glass": "entity_alphablend"},
@@ -146,13 +146,13 @@ def _add_entity(addon: Addon, name: str, car: dict):
     )
 
 
-def _merged(*parts: dict) -> dict:
+def merged(*parts: dict) -> dict:
     """Puts what each feature needs into one description: joins lists and objects."""
     result = {}
     for part in parts:
         for key, value in part.items():
             if isinstance(value, dict):
-                result[key] = _merged(result.get(key, {}), value)
+                result[key] = merged(result.get(key, {}), value)
             elif isinstance(value, list):
                 result[key] = result.get(key, []) + value
             else:

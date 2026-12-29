@@ -1,6 +1,6 @@
 {
     "name": "minecraft-cyberente-bedrock-addon",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "private": true,
     "description": "CyberEnte Bedrock-Addon – Addon für die Bedrock Edition von Minecraft. Für den CyberEnte-Server.",
     "type": "module",
