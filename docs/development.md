@@ -28,7 +28,7 @@ findet der Build selbst. Wo alles sitzt, zeigt `build/preview-night.png`.
 Modelle, Texturen und Sounds der Autos stammen aus dem
 [CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack).
 
-## 🧪 Kampfauto für den Server (Versuch)
+## 🧪 Kampfauto für den Server
 
 Auf einem Java-Server mit Geyser läuft kein Addon. `scripts/server_car.py` macht deshalb aus demselben Kampfauto eine Fassung nur fürs
 Resource-Pack: Räder, Lenkrad, Maul, Licht und Auspuff bleiben, aber alles, was hier die Entity oder das Skript weiß, sagt dort
@@ -37,6 +37,9 @@ CyberEnte-Space über Eigenschaften (`color`, `speed`, `driven`, `dark`, `brakin
 ```bash
 python3 scripts/server_car.py ../minecraft-cyberente-resource-pack/bedrock   # danach dort pnpm run format
 ```
+
+Im Resource-Pack liegt die Fassung seit 4.2.0. Zu sehen ist sie erst, wenn ein Admin sie [einschaltet](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#eigene-entity-für-bedrock).
+Auf einem echten Gerät hat sie noch niemand geprüft.
 
 Der Name `cyberente_server` ist ein anderer als `cyberente_cars`, damit beides nebeneinander installiert sein kann.
 

@@ -1,4 +1,4 @@
-"""Exports the battle car for the CyberEnte server: the look of the add-on, but the plugin drives it (trial).
+"""Exports the battle car for the CyberEnte server: the look of the add-on, but the plugin drives it.
 
 There is no behavior pack and no script on a server. Geyser shows the car as an own entity instead, and the plugin sets
 its properties. Usage: ``python3 scripts/server_car.py <bedrock folder of the resource pack>``. The ids and properties are
