@@ -28,6 +28,18 @@ findet der Build selbst. Wo alles sitzt, zeigt `build/preview-night.png`.
 Modelle, Texturen und Sounds der Autos stammen aus dem
 [CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack).
 
+## 🧪 Kampfauto für den Server (Versuch)
+
+Auf einem Java-Server mit Geyser läuft kein Addon. `scripts/server_car.py` macht deshalb aus demselben Kampfauto eine Fassung nur fürs
+Resource-Pack: Räder, Lenkrad, Maul, Licht und Auspuff bleiben, aber alles, was hier die Entity oder das Skript weiß, sagt dort
+CyberEnte-Space über Eigenschaften (`color`, `speed`, `driven`, `dark`, `braking`, `bite`). Der Build legt sie nach `build/server`, ins Pack kommt sie so:
+
+```bash
+python3 scripts/server_car.py ../minecraft-cyberente-resource-pack/bedrock   # danach dort pnpm run format
+```
+
+Der Name `cyberente_server` ist ein anderer als `cyberente_cars`, damit beides nebeneinander installiert sein kann.
+
 ## 🚀 Neue Version veröffentlichen
 
 `npm version patch --no-git-tag-version` ausführen, committen und nach `master` bringen. GitHub baut das Addon dann
