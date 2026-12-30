@@ -1,8 +1,8 @@
 # CyberEnte Bedrock-Addon – Hinweise für KI-Agenten
 
-Es gelten die Regeln von [minecraft-cyberente](https://github.com/keksgauner/minecraft-cyberente):
-[rules.md](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/rules.md) und
-[conventions.md](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/conventions.md). Hier nur, was
+Es gelten die Regeln von [minecraft-cyberente](https://github.com/CyberDuckSpace/minecraft-cyberente):
+[rules.md](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/agents/rules.md) und
+[conventions.md](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/agents/conventions.md). Hier nur, was
 dieses Repo betrifft.
 
 - **Eigenständig:** Bedrock-Addon ohne Server und Plugin. Die Modelle, Texturen und Sounds sind Kopien aus dem
