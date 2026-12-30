@@ -31,7 +31,7 @@ Der Schein auf der Straße ist nur gezeichnet: Blöcke werden nicht heller, und 
 - **Sicher sind** gezähmte Tiere, Dorfbewohner und andere Spieler.
 
 Für die Java Edition gibt es das Kampfauto im
-[Java-Addon](https://github.com/keksgauner/minecraft-cyberente-java-addon).
+[Java-Addon](https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon).
 
 ## ⚠️ Bekannte Grenzen
 

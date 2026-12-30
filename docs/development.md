@@ -3,7 +3,7 @@
 Voraussetzungen: Python ab 3.11 und Node.js ab 24.
 
 ```bash
-git clone https://github.com/keksgauner/minecraft-cyberente-bedrock-addon.git
+git clone https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon.git
 cd minecraft-cyberente-bedrock-addon
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -26,7 +26,7 @@ Neues Auto: Modell, dazu Werte, Lenkrad und Auspuff in `assets/cars/cars.json` (
 findet der Build selbst. Wo alles sitzt, zeigt `build/preview-night.png`.
 
 Modelle, Texturen und Sounds der Autos stammen aus dem
-[CyberEnte-Resource-Pack](https://github.com/keksgauner/minecraft-cyberente-resource-pack).
+[CyberEnte-Resource-Pack](https://github.com/CyberDuckSpace/minecraft-cyberente-resource-pack).
 
 ## 🧪 Kampfauto für den Server
 
@@ -38,7 +38,7 @@ CyberEnte-Space über Eigenschaften (`color`, `speed`, `driven`, `dark`, `brakin
 python3 scripts/server_car.py ../minecraft-cyberente-resource-pack/bedrock   # danach dort pnpm run format
 ```
 
-Im Resource-Pack liegt die Fassung seit 4.2.0. Zu sehen ist sie erst, wenn ein Admin sie [einschaltet](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#eigene-entity-für-bedrock).
+Im Resource-Pack liegt die Fassung seit 4.2.0. Zu sehen ist sie erst, wenn ein Admin sie [einschaltet](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#eigene-entity-für-bedrock).
 Auf einem echten Gerät hat sie noch niemand geprüft.
 
 Der Name `cyberente_server` ist ein anderer als `cyberente_cars`, damit beides nebeneinander installiert sein kann.

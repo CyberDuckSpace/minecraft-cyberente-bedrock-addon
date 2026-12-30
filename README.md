@@ -2,8 +2,8 @@
 
 > CyberEnte Bedrock-Addon – Addon für die Bedrock Edition von Minecraft. Für den CyberEnte-Server.
 
-[![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/actions)
+[![Release](https://img.shields.io/github/v/release/CyberDuckSpace/minecraft-cyberente-bedrock-addon?label=Release&style=for-the-badge)](https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/CyberDuckSpace/minecraft-cyberente-bedrock-addon/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon/actions)
 
 ![Die sieben Autos](images/preview.png)
 
@@ -17,7 +17,7 @@ Frühe Version: Sitzposition, Tempo und Steuerung werden noch im Spiel getestet.
 
 Voraussetzung: Minecraft Bedrock Edition ab **1.26.0**.
 
-1. Lade [`CyberEnte-bedrock-<Version>-mc<Minecraft>.mcaddon`](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon/releases/latest)
+1. Lade [`CyberEnte-bedrock-<Version>-mc<Minecraft>.mcaddon`](https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon/releases/latest)
    herunter und öffne die Datei mit Minecraft.
 2. Aktiviere in den Welteinstellungen das Verhaltenspaket und das Ressourcenpaket „CyberEnte“.
 
@@ -26,7 +26,7 @@ Schon eine ältere Version drauf? Dann [so aktualisieren](docs/update.md), sonst
 ## 📚 Mehr
 
 [Autos](docs/cars.md) · [Rezepte](docs/recipes.md) · [Aktualisieren](docs/update.md) · [Entwickeln](docs/development.md) ·
-[Java-Addon](https://github.com/keksgauner/minecraft-cyberente-java-addon) · [Wie alles zusammenhängt](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/architecture.md)
+[Java-Addon](https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon) · [Wie alles zusammenhängt](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/architecture.md)
 
 ## 🧪 Selbst bauen
 
