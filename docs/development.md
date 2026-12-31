@@ -38,7 +38,7 @@ CyberEnte-Space über Eigenschaften (`color`, `speed`, `driven`, `dark`, `brakin
 python3 scripts/server_car.py ../minecraft-cyberente-resource-pack/bedrock   # danach dort pnpm run format
 ```
 
-Im Resource-Pack liegt die Fassung seit 4.2.0. Zu sehen ist sie erst, wenn ein Admin sie [einschaltet](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#eigene-entity-für-bedrock).
+Im Resource-Pack liegt die Fassung seit 4.2.0. Zu sehen ist sie erst, wenn ein Admin sie [einschaltet](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration/vehicles.md#kampfauto-auf-bedrock).
 Auf einem echten Gerät hat sie noch niemand geprüft.
 
 Der Name `cyberente_server` ist ein anderer als `cyberente_cars`, damit beides nebeneinander installiert sein kann.
